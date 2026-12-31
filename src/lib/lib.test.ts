@@ -78,6 +78,6 @@ describe('pdf', () => {
     let p = empty()
     for (const b of BLOCKS)
       for (let i = 0; i < 8; i++) p = updateAction(p, b.id, i, { text: 'palabra '.repeat(20).slice(0, ACTION_MAX) })
-    expect((await buildPlanPdf(p, 'Ana')).getNumberOfPages()).toBeLessThan(12)
+    expect((await buildPlanPdf(p, 'Ana')).getNumberOfPages()).toBeLessThanOrEqual(7)
   })
 })

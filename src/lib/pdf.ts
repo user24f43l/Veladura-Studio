@@ -156,13 +156,13 @@ export async function buildPlanPdf(plan: Plan, ownerRaw: string): Promise<jsPDF>
       write([`${done}/8 completadas`, `${defined} ${defined === 1 ? 'definida' : 'definidas'}`], M, end + 1, 8.5, NOTE)
     }
     heading()
-    const top = y
+    let top = y
     y += 5
     if (!items.length) write(['Sin acciones todavía'], colX, y, 10, NOTE)
     for (const { a, text, note, h } of items) {
       if (y + h > bottom) {
         newPage()
-        y = M
+        y = top = M
         heading(' (continúa)')
         y += 5
       }
