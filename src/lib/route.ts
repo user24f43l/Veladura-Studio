@@ -8,11 +8,11 @@ const subscribe = (cb: () => void) => {
   return () => window.removeEventListener('hashchange', cb)
 }
 
-export const blockHref = (id: string) => `#/bloque/${id}`
+export const blockHref = (id: string) => `#bloque-${id}`
 
 export function useRoute(): Route {
-  const [, view, id] = useSyncExternalStore(subscribe, () => window.location.hash).split('/')
-  if (view === 'plan') return { view }
-  const block = view === 'bloque' && BLOCKS.find((b) => b.id === id)
+  const hash = useSyncExternalStore(subscribe, () => window.location.hash)
+  if (hash === '#plan') return { view: 'plan' }
+  const block = BLOCKS.find((b) => blockHref(b.id) === hash)
   return block ? { view: 'bloque', block } : { view: 'matriz' }
 }

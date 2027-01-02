@@ -30,8 +30,8 @@ export function Header({ view, owner, exporting, onExport, onEditStudio }: Props
         <span className="link max-w-[28ch] truncate">{owner}</span>
       </button>
       <nav aria-label="Vistas" className="order-last flex w-full gap-6 lg:order-none lg:w-auto lg:flex-1">
-        {tab('#/', 'Matriz', view !== 'plan')}
-        {tab('#/plan', 'Plan de Acción (Prioridades)', view === 'plan')}
+        {tab('#matriz', 'Matriz', view !== 'plan')}
+        {tab('#plan', 'Plan de Acción (Prioridades)', view === 'plan')}
       </nav>
       <button onClick={onExport} disabled={exporting} className="btn-solid min-h-11 shrink-0 px-5">
         {exporting ? (

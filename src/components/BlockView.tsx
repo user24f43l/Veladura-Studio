@@ -40,7 +40,7 @@ export function BlockView({ block, plan, update }: Props) {
   return (
     <>
       <div className="mb-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
-        <a href="#/" className="link flex min-h-11 items-center">
+        <a href="#matriz" className="link flex min-h-11 items-center">
           Volver a la matriz
         </a>
         <button

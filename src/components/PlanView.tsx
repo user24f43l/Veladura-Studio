@@ -127,7 +127,7 @@ export function PlanView({ plan, update }: Props) {
               ? 'Ninguna acción pasa el filtro todavía. Califica su impacto y esfuerzo dentro de cada bloque.'
               : 'Todavía no hay acciones. Abre un bloque, escribe la primera y califica su impacto y esfuerzo.'}{' '}
             {!unrated.length && (
-              <a href="#/" className="link">
+              <a href="#matriz" className="link">
                 Ir a la matriz
               </a>
             )}
