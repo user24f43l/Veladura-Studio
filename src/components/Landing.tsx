@@ -102,11 +102,13 @@ export function Landing({ onSubmit, onRestore }: LandingProps) {
             </label>
             <button className="btn-solid mt-4 min-h-12 w-full px-6 sm:w-auto">Abrir mi matriz</button>
             <p className="mt-6 text-sm leading-normal text-pie">
-              Veladura Studio usa estos datos para darte acceso a la herramienta. Solo te enviará contenido editorial si
-              marcas la casilla. El contenido de tu plan se queda en este navegador.{' '}
+              [Nombre del responsable], bajo el nombre comercial Veladura Studio, es responsable de tus datos. Usamos tu
+              nombre, correo y estudio para darte acceso a la herramienta y contactarte sobre ella, y, si marcas la
+              casilla, para enviarte contenido de Veladura Studio. Tu plan se queda en tu navegador. Consulta el{' '}
               <a className="link" href={PRIVACY_URL} target="_blank" rel="noreferrer">
-                Aviso de privacidad
+                aviso de privacidad integral
               </a>
+              .
             </p>
           </form>
           <div className="mt-6 flex max-w-lg flex-wrap items-center gap-x-4 border-t border-hairline pt-4 text-sm">

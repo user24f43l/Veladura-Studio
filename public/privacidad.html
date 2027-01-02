@@ -22,16 +22,18 @@
       header { display: flex; align-items: center; gap: 12px; padding: 24px 0; }
       header svg { width: 24px; height: 24px; }
       h1, h2 { font-weight: 400; letter-spacing: -0.02em; text-wrap: balance; }
-      h1 { padding: 48px 0 40px; font-size: clamp(34px, 5vw, 48px); line-height: 1.1; }
+      h1 { padding: 48px 0 12px; font-size: clamp(34px, 5vw, 48px); line-height: 1.1; }
       h2 { font-size: 22px; line-height: 1.2; }
       section { display: grid; gap: 12px 24px; padding: 24px 0 40px; border-top: 1px solid #cfceca; }
       section > div { max-width: 65ch; color: #3a3935; overflow-wrap: break-word; }
-      section p + p, section ul { margin-top: 12px; }
+      section div > * + * { margin-top: 12px; }
+      section ul { padding-left: 20px; }
+      .fecha { padding-bottom: 40px; color: #64635f; font-size: 15px; }
       a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
       a:focus-visible { outline: 2px solid #1e1e1c; outline-offset: 2px; }
       footer { padding: 24px 0 48px; border-top: 1px solid #cfceca; }
       @media (min-width: 800px) {
-        h1 { padding-left: calc((100% + 24px) * 5 / 12); }
+        h1, .fecha { padding-left: calc((100% + 24px) * 5 / 12); }
         section { grid-template-columns: 5fr 7fr; }
       }
     </style>
@@ -45,53 +47,68 @@
       Veladura Studio
     </header>
     <main>
-      <h1>Aviso de privacidad</h1>
+      <h1>Aviso de privacidad integral</h1>
+      <p class="fecha">Última actualización: [fecha de publicación]</p>
       <section>
-        <h2>Responsable de los datos</h2>
+        <h2>1. Quién es responsable de tus datos</h2>
         <div>
-          <p>[Texto pendiente]</p>
+          <p>[Nombre completo del responsable], que opera bajo el nombre comercial Veladura Studio, con domicilio en [domicilio para oír y recibir notificaciones], Cancún, Quintana Roo, México, es responsable del tratamiento de los datos personales que nos proporcionas en la herramienta Mandalart 2027 (en adelante, «la herramienta»).</p>
+          <p>Para cualquier asunto relacionado con tus datos, escríbenos a [correo para privacidad].</p>
         </div>
       </section>
       <section>
-        <h2>Datos personales que se recaban</h2>
+        <h2>2. Qué datos recabamos</h2>
         <div>
-          <p>[Texto pendiente]</p>
+          <p>Al registrarte te pedimos nombre completo, correo electrónico y nombre de tu estudio o despacho (opcional). No recabamos datos personales sensibles.</p>
+          <p>El contenido de tu plan (visión, bloques, acciones y prioridades) se guarda solo en tu navegador, en tu propio dispositivo. No lo recibimos ni lo almacenamos en ningún servidor. Si borras los datos del navegador o usas la opción «Borrar todo», ese contenido se pierde, salvo que hayas descargado un respaldo.</p>
         </div>
       </section>
       <section>
-        <h2>Finalidades del tratamiento</h2>
+        <h2>3. Para qué usamos tus datos</h2>
         <div>
-          <p>[Texto pendiente]</p>
+          <p>Finalidades necesarias (sin ellas no podemos darte acceso):</p>
+          <ul>
+            <li>darte acceso a la herramienta;</li>
+            <li>identificar tu registro y responder si nos escribes sobre la herramienta;</li>
+            <li>enviarte, si es necesario, avisos sobre cambios o fallas de la herramienta.</li>
+          </ul>
+          <p>Finalidad adicional (no es necesaria para usar la herramienta): enviarte contenido editorial de Veladura Studio sobre arquitectura, teoría y práctica profesional. Solo usaremos tus datos para esta finalidad si marcas la casilla correspondiente en el formulario. Puedes darte de baja en cualquier momento con el enlace que incluye cada correo o escribiendo a [correo para privacidad]. Negarte no afecta tu acceso a la herramienta.</p>
         </div>
       </section>
       <section>
-        <h2>Transferencias y encargados</h2>
+        <h2>4. Con quién compartimos tus datos</h2>
         <div>
-          <p>[Texto pendiente]</p>
+          <p>No vendemos, rentamos ni transferimos tus datos a terceros para sus propios fines. Para operar la herramienta usamos proveedores que tratan los datos solo por nuestra cuenta y bajo nuestras instrucciones: el servicio de alojamiento del sitio ([Vercel / Netlify / Cloudflare]) y el servicio que recibe los registros (Make y Google Sheets). Algunos de ellos pueden almacenar datos fuera de México. Solo entregaríamos tus datos a una autoridad cuando una ley o un mandato fundado y motivado lo exija.</p>
         </div>
       </section>
       <section>
-        <h2>Derechos ARCO</h2>
+        <h2>5. Cómo ejercer tus derechos ARCO</h2>
         <div>
-          <p>[Texto pendiente]</p>
+          <p>Puedes acceder a tus datos, rectificarlos, cancelarlos u oponerte a su tratamiento, y también revocar tu consentimiento. Envía tu solicitud a [correo para privacidad] con:</p>
+          <ul>
+            <li>tu nombre y el correo con el que te registraste;</li>
+            <li>qué derecho quieres ejercer y sobre qué datos;</li>
+            <li>si actúas por medio de un representante, el documento que lo acredite.</li>
+          </ul>
+          <p>Te responderemos en un máximo de 20 días hábiles desde que recibamos tu solicitud. Si procede, la haremos efectiva dentro de los 15 días hábiles siguientes a nuestra respuesta. Ambos plazos pueden ampliarse una sola vez por un periodo igual cuando el caso lo justifique, y te lo avisaremos. Si consideras que tu derecho no fue atendido, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno.</p>
         </div>
       </section>
       <section>
-        <h2>Revocación del consentimiento y limitación del uso</h2>
+        <h2>6. Cómo limitar el uso de tus datos</h2>
         <div>
-          <p>[Texto pendiente]</p>
+          <p>Además de los derechos ARCO, puedes pedirnos en cualquier momento, en [correo para privacidad], que dejemos de usar tus datos para el envío de contenido editorial.</p>
         </div>
       </section>
       <section>
-        <h2>Almacenamiento en el navegador y tecnologías de rastreo</h2>
+        <h2>7. Cookies y almacenamiento local</h2>
         <div>
-          <p>[Texto pendiente]</p>
+          <p>La herramienta usa el almacenamiento local de tu navegador solo para guardar tu registro y tu avance en el plan, en tu dispositivo. No usamos cookies de publicidad ni de seguimiento. [Si agregas analítica, nómbrala aquí.]</p>
         </div>
       </section>
       <section>
-        <h2>Cambios a este aviso</h2>
+        <h2>8. Cambios a este aviso</h2>
         <div>
-          <p>[Texto pendiente]</p>
+          <p>Cualquier cambio se publicará en esta misma página con su nueva fecha de actualización.</p>
         </div>
       </section>
     </main>

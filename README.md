@@ -15,11 +15,11 @@ npm run build    # genera dist/
 
 ## Antes de publicar
 
-**No publiques el sitio hasta que `public/privacidad.html` tenga el texto final, sin corchetes.** Hoy sus ocho secciones están vacías y sus títulos son provisionales.
+**No publiques el sitio hasta que `public/privacidad.html` tenga el texto final, sin corchetes.** Hoy contiene un borrador en revisión; los corchetes marcan los datos por completar.
 
-1. Sustituye cada `[Texto pendiente]` y comprueba que no quede ninguno: `grep -n '\[' public/privacidad.html` no debe devolver nada.
+1. Completa los datos entre corchetes del aviso y del texto junto al formulario (`src/components/Landing.tsx`). Este comando no debe devolver nada: `grep -n '\[' public/privacidad.html; grep -n '\[Nombre' src/components/Landing.tsx`.
 2. Quita de esa página la etiqueta `noindex`.
-3. Revisa que el aviso breve del formulario (`src/components/Landing.tsx`) coincida con el texto final.
+3. Revisa que el aviso breve del formulario coincida con el texto final, y que el texto describa lo que el sitio hace de verdad (hosting, analítica, baja de correos).
 4. Crea el escenario de Make y define las variables de entorno.
 5. Haz un registro de prueba en el sitio y comprueba que aparece una sola fila en la hoja.
 
