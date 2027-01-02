@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-*: initial;
+  --color-papel: #edece8;
+  --color-tinta: #1e1e1c;
+  --color-cuerpo: #3a3935;
+  --color-pie: #64635f;
+  --color-hairline: #cfceca;
+  --color-trazo: #a9a7a1;
+  --color-definida: #b4b2ac;
+  --color-ocre: #a8895f;
+  --color-error: #8c2f22;
+  --font-sans: 'Helvetica Neue', Helvetica, 'Nimbus Sans', Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-papel);
+    color: var(--color-tinta);
+    font-variant-numeric: tabular-nums;
+    -webkit-text-size-adjust: 100%;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+  button, summary, label:has(input[type='checkbox']) {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  textarea {
+    resize: none;
+  }
+  ::placeholder {
+    color: var(--color-pie);
+    opacity: 1;
+  }
+  ::selection {
+    background: var(--color-tinta);
+    color: var(--color-papel);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-tinta);
+    outline-offset: 2px;
+  }
+  h1:focus {
+    outline: none;
+  }
+}
+
+@utility btn-solid {
+  background: var(--color-tinta);
+  color: var(--color-papel);
+  &:hover:not(:disabled) {
+    background: var(--color-cuerpo);
+  }
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+@utility btn-line {
+  border: 1px solid var(--color-trazo);
+  &:hover:not(:disabled) {
+    border-color: var(--color-tinta);
+  }
+  &:disabled {
+    color: var(--color-pie);
+    border-color: var(--color-hairline);
+  }
+}
+
+@utility link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--color-trazo);
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
