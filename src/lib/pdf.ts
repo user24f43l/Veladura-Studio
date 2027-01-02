@@ -1,5 +1,6 @@
 import type { jsPDF } from 'jspdf'
 import { BLOCKS } from '../data/blocks'
+import { downloadFile } from './download'
 import { isDefined, LEVEL_LABEL, priorityActions, progress, type Action, type Plan } from './plan'
 
 const INK = '#1E1E1C'
@@ -209,5 +210,5 @@ export async function buildPlanPdf(plan: Plan, ownerRaw: string): Promise<jsPDF>
 
 export async function downloadPlanPdf(plan: Plan, owner: string) {
   const doc = await buildPlanPdf(plan, owner)
-  await doc.save(pdfFileName(owner), { returnPromise: true })
+  await downloadFile(pdfFileName(owner), doc.output('blob'))
 }

@@ -4,6 +4,8 @@ export interface Lead {
   name: string
   email: string
   studio: string
+  /** Solo true si la persona marcó la casilla de contenido editorial. */
+  newsletterOptIn: boolean
   createdAt: string
 }
 
@@ -12,8 +14,24 @@ export interface StoredLead extends Lead {
   attempts: number
 }
 
+/** Lee un registro guardado; los anteriores a la casilla cuentan como no suscritos. */
+export function parseLead(raw: unknown): StoredLead | null {
+  const l = raw as Partial<StoredLead> | null
+  if (typeof l?.name !== 'string' || typeof l.email !== 'string') return null
+  return {
+    id: String(l.id ?? ''),
+    name: l.name,
+    email: l.email,
+    studio: typeof l.studio === 'string' ? l.studio : '',
+    newsletterOptIn: l.newsletterOptIn === true,
+    createdAt: String(l.createdAt ?? ''),
+    delivered: l.delivered === true,
+    attempts: Number(l.attempts) || 0,
+  }
+}
+
 /**
- * Punto de conexión con email marketing.
+ * Punto de conexión con el destino de los registros.
  * Recibe cada registro y devuelve true si se entregó, o false si no hay destino
  * configurado (el registro queda pendiente). Si lanza un error, se reintenta.
  */
@@ -24,11 +42,12 @@ export const MAX_ATTEMPTS = 5
 export function createWebhookHandler(url: string | undefined, format: 'form' | 'json' = 'form'): LeadHandler {
   return async (lead) => {
     if (!url) return false
-    const payload: Record<string, string> = {
+    const payload = {
       lead_id: lead.id,
       name: lead.name,
       email: lead.email,
       studio: lead.studio,
+      newsletter_opt_in: lead.newsletterOptIn,
       created_at: lead.createdAt,
       source: 'mandalart-2027',
     }
@@ -40,7 +59,11 @@ export function createWebhookHandler(url: string | undefined, format: 'form' | '
           ? { Accept: 'application/json', 'Content-Type': 'application/json' }
           : { Accept: 'application/json' },
       // URLSearchParams se envía como formulario y evita el preflight CORS.
-      body: format === 'json' ? JSON.stringify(payload) : new URLSearchParams(payload),
+      // Un formulario solo transporta texto: el booleano viaja como "true" o "false".
+      body:
+        format === 'json'
+          ? JSON.stringify(payload)
+          : new URLSearchParams(Object.entries(payload).map(([k, v]) => [k, String(v)])),
     })
     if (!res.ok) throw new Error(`El webhook respondió ${res.status}`)
     return true

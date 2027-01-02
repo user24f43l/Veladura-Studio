@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from 'react'
+import type { Backup } from '../lib/backup'
 import { isValidEmail, type Lead } from '../lib/leads'
 import { Symbol } from './marks'
+import { RestoreBackup } from './RestoreBackup'
 
-const PRIVACY_URL = import.meta.env.VITE_PRIVACY_URL
+const PRIVACY_URL = import.meta.env.VITE_PRIVACY_URL || './privacidad.html'
 
 /** Lámina 9×9: el centro de cada bloque repite una celda del bloque central. */
 function MandalartDrawing() {
@@ -30,7 +32,12 @@ function MandalartDrawing() {
   )
 }
 
-export function Landing({ onSubmit }: { onSubmit: (lead: Lead) => void }) {
+interface LandingProps {
+  onSubmit: (lead: Lead) => void
+  onRestore: (backup: Backup) => void
+}
+
+export function Landing({ onSubmit, onRestore }: LandingProps) {
   const [errors, setErrors] = useState<{ name?: string; email?: string }>({})
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
@@ -49,7 +56,14 @@ export function Landing({ onSubmit }: { onSubmit: (lead: Lead) => void }) {
       return
     }
     const id = globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`
-    onSubmit({ id, name, email, studio, createdAt: new Date().toISOString() })
+    onSubmit({
+      id,
+      name,
+      email,
+      studio,
+      newsletterOptIn: data.get('newsletter') === 'on',
+      createdAt: new Date().toISOString(),
+    })
   }
 
   return (
@@ -82,19 +96,23 @@ export function Landing({ onSubmit }: { onSubmit: (lead: Lead) => void }) {
               required
             />
             <Field id="studio" label="Nombre del estudio" hint="Opcional si eres independiente" autoComplete="organization" />
+            <label className="flex min-h-11 items-start gap-3 py-2 leading-normal">
+              <input type="checkbox" name="newsletter" className="mt-1 size-4 shrink-0 accent-tinta" />
+              Quiero recibir contenido editorial de Veladura Studio por correo.
+            </label>
             <button className="btn-solid mt-4 min-h-12 w-full px-6 sm:w-auto">Abrir mi matriz</button>
             <p className="mt-6 text-sm leading-normal text-pie">
-              Veladura Studio recibe estos datos para contactarte. El contenido de tu plan se queda en este navegador.
-              {PRIVACY_URL && (
-                <>
-                  {' '}
-                  <a className="link" href={PRIVACY_URL} target="_blank" rel="noreferrer">
-                    Aviso de privacidad
-                  </a>
-                </>
-              )}
+              Veladura Studio usa estos datos para darte acceso a la herramienta. Solo te enviará contenido editorial si
+              marcas la casilla. El contenido de tu plan se queda en este navegador.{' '}
+              <a className="link" href={PRIVACY_URL} target="_blank" rel="noreferrer">
+                Aviso de privacidad
+              </a>
             </p>
           </form>
+          <div className="mt-6 flex max-w-lg flex-wrap items-center gap-x-4 border-t border-hairline pt-4 text-sm">
+            <span>¿Ya tienes un plan?</span>
+            <RestoreBackup label="Restaurar desde un respaldo" onRestore={onRestore} />
+          </div>
         </div>
       </main>
     </div>

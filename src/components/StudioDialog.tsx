@@ -1,15 +1,21 @@
 import { useState, type RefObject } from 'react'
+import type { Backup } from '../lib/backup'
 import type { StoredLead } from '../lib/leads'
+import type { Plan } from '../lib/plan'
 import { Field } from './Landing'
+import { RestoreBackup } from './RestoreBackup'
 
 interface Props {
   ref: RefObject<HTMLDialogElement | null>
   lead: StoredLead
+  plan: Plan
+  onBackup: () => void
+  onRestore: (backup: Backup) => void
   onSave: (patch: Pick<StoredLead, 'name' | 'studio'>) => void
   onClear: () => void
 }
 
-export function StudioDialog({ ref, lead, onSave, onClear }: Props) {
+export function StudioDialog({ ref, lead, plan, onBackup, onRestore, onSave, onClear }: Props) {
   const [confirming, setConfirming] = useState(false)
   const [error, setError] = useState<string>()
   // Al cerrar se remonta el formulario para descartar lo que no se guardó.
@@ -30,7 +36,7 @@ export function StudioDialog({ ref, lead, onSave, onClear }: Props) {
         Datos del estudio
       </h2>
       <form
-        key={version}
+        key={`${version}-${lead.id}`}
         noValidate
         onSubmit={(e) => {
           e.preventDefault()
@@ -50,7 +56,22 @@ export function StudioDialog({ ref, lead, onSave, onClear }: Props) {
           </button>
         </div>
       </form>
-      <div className="mt-8 border-t border-hairline pt-4 text-sm">
+      <section aria-labelledby="respaldo-titulo" className="mt-8 border-t border-hairline pt-5 text-sm">
+        <h3 id="respaldo-titulo" className="text-lg">
+          Respaldo
+        </h3>
+        <p className="mt-1 leading-normal text-cuerpo">
+          Guarda tu plan y tus datos en un archivo para recuperarlos aquí o en otro dispositivo. Contiene tu nombre y tu
+          correo.
+        </p>
+        <div className="mt-1 flex flex-wrap gap-x-6">
+          <button type="button" onClick={onBackup} className="link min-h-11">
+            Descargar respaldo
+          </button>
+          <RestoreBackup key={version} label="Restaurar desde un archivo" current={plan} onRestore={onRestore} />
+        </div>
+      </section>
+      <div className="mt-4 border-t border-hairline pt-4 text-sm">
         {confirming ? (
           <>
             <p className="leading-normal">Se borrarán la visión, las acciones y tus datos de este navegador. No se puede deshacer.</p>

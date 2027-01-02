@@ -1,4 +1,4 @@
-import type { StoredLead } from './leads'
+import { parseLead, type StoredLead } from './leads'
 import { normalizePlan, type Plan } from './plan'
 
 export const PLAN_KEY = 'veladura.mandalart2027.plan'
@@ -25,19 +25,7 @@ function write(key: string, value: unknown): boolean {
 export const loadPlan = (): Plan => normalizePlan(read(PLAN_KEY))
 export const savePlan = (plan: Plan) => write(PLAN_KEY, plan)
 
-export function loadLead(): StoredLead | null {
-  const l = read(LEAD_KEY) as Partial<StoredLead> | null
-  if (typeof l?.name !== 'string' || typeof l.email !== 'string') return null
-  return {
-    id: String(l.id ?? ''),
-    name: l.name,
-    email: l.email,
-    studio: typeof l.studio === 'string' ? l.studio : '',
-    createdAt: String(l.createdAt ?? ''),
-    delivered: l.delivered === true,
-    attempts: Number(l.attempts) || 0,
-  }
-}
+export const loadLead = (): StoredLead | null => parseLead(read(LEAD_KEY))
 export const saveLead = (lead: StoredLead) => write(LEAD_KEY, lead)
 
 export function clearAll() {

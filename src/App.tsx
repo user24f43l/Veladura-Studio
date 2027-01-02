@@ -5,6 +5,8 @@ import { Header } from './components/Header'
 import { Landing } from './components/Landing'
 import { PlanView } from './components/PlanView'
 import { StudioDialog } from './components/StudioDialog'
+import { backupFileName, createBackup, type Backup } from './lib/backup'
+import { downloadFile } from './lib/download'
 import { deliverLead, type LeadHandler, type StoredLead } from './lib/leads'
 import type { Plan } from './lib/plan'
 import { useRoute } from './lib/route'
@@ -15,7 +17,7 @@ export function App({ onLead }: { onLead: LeadHandler }) {
   const [plan, setPlan] = useState(loadPlan)
   const [saved, setSaved] = useState(true)
   const [exporting, setExporting] = useState(false)
-  const [exportError, setExportError] = useState(false)
+  const [exportError, setExportError] = useState('')
   const dialog = useRef<HTMLDialogElement>(null)
   const route = useRoute()
 
@@ -28,6 +30,16 @@ export function App({ onLead }: { onLead: LeadHandler }) {
   const updateLead = (next: StoredLead) => {
     setLead(next)
     setSaved(saveLead(next))
+  }
+
+  const restore = (backup: Backup) => {
+    // Si es el mismo registro y ya se entregó, no se vuelve a enviar.
+    const delivered = backup.lead.delivered || (lead?.id === backup.lead.id && lead.delivered)
+    const next = { ...backup.lead, delivered }
+    setLead(next)
+    setPlan(backup.plan)
+    const planSaved = savePlan(backup.plan)
+    setSaved(saveLead(next) && planSaved)
   }
 
   // Entrega el registro al entrar, y reintenta los pendientes al volver o al recuperar conexión.
@@ -77,6 +89,7 @@ export function App({ onLead }: { onLead: LeadHandler }) {
   if (!lead) {
     return (
       <Landing
+        onRestore={restore}
         onSubmit={(data) => {
           // Pide al navegador que no descarte los datos por falta de espacio.
           void navigator.storage?.persist?.().catch(() => {})
@@ -90,15 +103,26 @@ export function App({ onLead }: { onLead: LeadHandler }) {
 
   const exportPdf = async () => {
     setExporting(true)
-    setExportError(false)
+    setExportError('')
     try {
       const { downloadPlanPdf } = await import('./lib/pdf')
       await downloadPlanPdf(plan, owner)
     } catch (error) {
       console.error(error)
-      setExportError(true)
+      setExportError('No se pudo generar el PDF. Revisa tu conexión e inténtalo de nuevo.')
     } finally {
       setExporting(false)
+    }
+  }
+
+  const downloadBackup = async () => {
+    setExportError('')
+    try {
+      await downloadFile(backupFileName(), new Blob([createBackup(plan, lead)], { type: 'application/json' }))
+    } catch (error) {
+      console.error(error)
+      dialog.current?.close()
+      setExportError('No se pudo descargar el respaldo. Inténtalo de nuevo.')
     }
   }
 
@@ -114,13 +138,13 @@ export function App({ onLead }: { onLead: LeadHandler }) {
       <div role="alert">
         {!saved && (
           <p className="border-b border-hairline py-3 text-error">
-            Este navegador no permite guardar. Exporta el PDF antes de cerrar la pestaña o usa una ventana normal, no
-            privada.
+            Este navegador no permite guardar. Descarga un respaldo antes de cerrar la pestaña o usa una ventana
+            normal, no privada.
           </p>
         )}
         {exportError && (
           <p className="border-b border-hairline py-3 text-error">
-            No se pudo generar el PDF. Revisa tu conexión e inténtalo de nuevo.
+            {exportError}
           </p>
         )}
       </div>
@@ -131,13 +155,24 @@ export function App({ onLead }: { onLead: LeadHandler }) {
         )}
         {route.view === 'plan' && <PlanView plan={plan} update={updatePlan} />}
       </main>
-      <footer className="flex flex-wrap justify-between gap-x-8 gap-y-1 border-t border-hairline py-6 text-sm text-pie">
+      <footer className="flex flex-wrap justify-between items-center gap-x-8 gap-y-1 border-t border-hairline py-6 text-sm text-pie">
         <p>Herramienta desarrollada por Veladura Studio</p>
-        <p>Tu plan se guarda solo en este navegador.</p>
+        <p>
+          Tu plan se guarda solo en este navegador.{' '}
+          <button onClick={() => dialog.current?.showModal()} className="link min-h-11">
+            Respaldar o restaurar
+          </button>
+        </p>
       </footer>
       <StudioDialog
         ref={dialog}
         lead={lead}
+        plan={plan}
+        onBackup={downloadBackup}
+        onRestore={(backup) => {
+          restore(backup)
+          dialog.current?.close()
+        }}
         onSave={(patch) => updateLead({ ...lead, ...patch })}
         onClear={() => {
           clearAll()
